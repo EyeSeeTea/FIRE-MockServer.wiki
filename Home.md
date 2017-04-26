@@ -5,6 +5,7 @@
 - id: String
 - user: User
 - created: Date
+- updated: Date
 - adminUser: User
 - state: String ("pending" | "finished")
 
@@ -19,27 +20,30 @@
 - state: String ("pending" | "active")
 - phoneNumber: String
 - created: Date
+- updated: Date
 - lastAccess: Date
 
 ## Notifications
 
+- created: Date
+- seen: Bool
 - type: String
-  - "newUserRequest":
+  - "newUserRequest". Extra fields:
     - newUserRequest: NewUserRequest
-  - "newUserAccepted": 
+  - "newUserAccepted". Extra fields:
     - newUserRequest: NewUserRequest
-  - "messageSent":
+  - "messageSent". Extra fields:
     - message: Message
-  - "profileUpdated":
+  - "profileUpdated". Extra fields:
     - user: User
-  - "toppedUp":
+  - "toppedUp". Extra fields:
     - voucher: Voucher
 
 ## Message
 
-- text: String
 - from: User
 - to: User
+- text: String
 - sent: Date
 
 ## Pricing
@@ -70,7 +74,7 @@
 - assigned: Date
 - depleted: Date
 
-## CallPricing
+## CallPrice
 
 - gsm: Number
 - voip: Number
@@ -79,7 +83,7 @@
 
 ## Pre-login
 
-- POST /newUserRequests (NewUserRequest) -> OK/FAIL
+- POST /newUserRequests : NewUserRequest -> OK/FAIL
 
 ## Admin
 
@@ -94,31 +98,38 @@
 
 - GET /users -> [User]
 
-- GET /users/id -> User
-- PUT /users/id User -> OK/FAIL
+- GET /users/{id} -> User
+- PATCH /users/{id} User -> OK/FAIL
 
 - DELETE /users/{id} -> OK/FAIL
 
 - GET /users/{id}/messages -> [Message]
-- POST /users/{id}/messages (Message) -> OK/FAIL
+- POST /users/{id}/messages : Message -> OK/FAIL
 
 ### Billing
+
 - GET /pricing -> Pricing
-- PUT /pricing (Pricing) -> OK/FAIL
+- PUT /pricing : Pricing -> OK/FAIL
 
 ## WifiCall
+
 ### Call
-- GET /callPricing -> CallPricing
+
+- GET /callPrice/{number} -> CallPrice
 
 ### Contacts
+
 - ? GET /contacts -> [User]
 
 ### History
+
 - ? GET /history -> History
 
 ### Top Up
+
 - GET /vouchers -> [Voucher]
-- POST /vouchers (Voucher) -> OK/FAIL
+- POST /vouchers : Voucher -> OK/FAIL
 
 ## Settings
-- PUT /user/{id} (User[partial]) -> OK/FAIL
+
+- PATCH /user/{id} : User[partial] -> OK/FAIL
