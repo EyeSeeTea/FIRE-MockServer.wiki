@@ -1,108 +1,124 @@
 # Models
 
-UserRequest:
-	id: String
-	user: User
+## NewUserRequest
 
-User:
-	id: String
-	name: String
-	username: String
-	address: String
-	avatarUrl: String
-	email: String
-	gender: String ("male" | "female")
-	state: String ("pending" | "active")
-	phoneNumber: String
-	created: Date
-	lastAccess: Date
+- id: String
+- user: User
+- created: Date
+- adminUser: User
+- state: String ("pending" | "finished")
 
-Notifications:
-	type: 
-		"newUserRequest" (user: User) |
-		"newUserAccepted" (user: User, admin: User) |
-		"messageSent" (message: Message) |
-		"profileUpdated" (user: User) |
-		"toppedUp" (voucher: Voucher)
+## User
+- id: String
+- name: String
+- username: String
+- address: String
+- avatarUrl: String
+- email: String
+- gender: String ("male" | "female")
+- state: String ("pending" | "active")
+- phoneNumber: String
+- created: Date
+- lastAccess: Date
 
-Message: 
-	text: String
-	from: User
-	to: User
-	sent: Date
+## Notifications
 
-Pricing:
-	local:
-		mobile: Number
-		landLines: Number
-	national:
-		mobile: Number
-		landLines: Number
-	international: [
-		country: String
-		mobile: Number
-		landLines: Number
-	]
+- type: String
+  - "newUserRequest":
+    - newUserRequest: NewUserRequest
+  - "newUserAccepted": 
+    - newUserRequest: NewUserRequest
+  - "messageSent":
+    - message: Message
+  - "profileUpdated":
+    - user: User
+  - "toppedUp":
+    - voucher: Voucher
 
-Voucher:
-	user: User
-	state: String ("active" | "pending" | "depleted")
-	creditRemaining: Number
-	creditTotal: Number
-	code: String
-	url: String
-	bulkNumber: String
-	Vendor: String
-	created: Date
-	activated: Date
-	assigned: Date
-	depleted: Date
+## Message
 
-CallPricing:
-	gsm: Number
-	voip: Number
+- text: String
+- from: User
+- to: User
+- sent: Date
+
+## Pricing
+
+- local:
+  - mobile: Number
+  - landLines: Number
+- national:
+  - mobile: Number
+  - landLines: Number
+- international (List): 
+  - country: String
+  - mobile: Number
+  - landLines: Number
+
+## Voucher
+
+- user: User
+- state: String ("active" | "pending" | "depleted")
+- creditRemaining: Number
+- creditTotal: Number
+- code: String
+- url: String
+- bulkNumber: String
+- Vendor: String
+- created: Date
+- activated: Date
+- assigned: Date
+- depleted: Date
+
+## CallPricing
+
+- gsm: Number
+- voip: Number
 
 # Actions
 
-Pre-login:
-	[No login resource, every request sends username+passord)
-	POST /userRequest (UserRequest) -> OK/FAIL
+## Pre-login
 
-Admin:
-	Notifications:
-		GET /notifications -> [Notification]
-		
-		POST /userRequests/{id} -> OK/FAIL
-		DELETE /userRequests/{id} -> OK/FAIL
-	
-	Users:
-		GET /users -> [User]
+- POST /newUserRequests (NewUserRequest) -> OK/FAIL
 
-		GET /users/id -> User
-		PUT /users/id User -> OK/FAIL
+## Admin
 
-		DELETE /users/{id} -> OK/FAIL
+### Notifications
 
-		GET /users/{id}/messages -> [Message]
-		POST /users/{id}/messages (Message) -> OK/FAIL
+- GET /notifications -> [Notification]
 
-	Billing:
-		GET /pricing -> Pricing
-		PUT /pricing (Pricing) -> OK/FAIL
+- POST /newUserRequests/{id} -> OK/FAIL
+- DELETE /newUserRequests/{id} -> OK/FAIL
 
-WifiCall:
-	Call:
-		GET /callPricing -> CallPricing
+### Users
 
-	Contacts:
-		? GET /contacts -> [User]
+- GET /users -> [User]
 
-	History:
-		? GET /history -> History
+- GET /users/id -> User
+- PUT /users/id User -> OK/FAIL
 
-	Top Up:
-		GET /vouchers -> [Voucher]
-		POST /vouchers (Voucher) -> OK/FAIL
+- DELETE /users/{id} -> OK/FAIL
 
-Settings:
-	PUT /user/{id} (User[partial]) -> OK/FAIL
+- GET /users/{id}/messages -> [Message]
+- POST /users/{id}/messages (Message) -> OK/FAIL
+
+### Billing
+- GET /pricing -> Pricing
+- PUT /pricing (Pricing) -> OK/FAIL
+
+## WifiCall
+### Call
+- GET /callPricing -> CallPricing
+
+### Contacts
+- ? GET /contacts -> [User]
+
+### History
+- ? GET /history -> History
+
+### Top Up
+- GET /vouchers -> [Voucher]
+- POST /vouchers (Voucher) -> OK/FAIL
+
+## Settings
+- PUT /user/{id} (User[partial]) -> OK/FAIL
