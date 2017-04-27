@@ -44,8 +44,8 @@
 ## Message
 
 - id: Int
-- from: User
-- to: User
+- fromUser: User
+- toUser: User
 - text: String
 - created: Date
 
