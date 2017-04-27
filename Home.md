@@ -2,16 +2,16 @@
 
 ## NewUserRequest
 
-- id: String
+- id: Int
 - user: User
 - created: Date
 - updated: Date
 - adminUser: User
-- state: String ("pending" | "accepted")
+- state: String ("pending" | "accepted" | "rejected")
 
 ## User
 
-- id: String
+- id: Int
 - name: String
 - username: String
 - address: String
@@ -26,6 +26,7 @@
 
 ## Notifications
 
+- id: Int
 - created: Date
 - seen: Bool
 - type: String
@@ -42,6 +43,7 @@
 
 ## Message
 
+- id: Int
 - from: User
 - to: User
 - text: String
@@ -60,6 +62,7 @@
 
 ## Voucher
 
+- id: Int
 - user: User
 - state: String ("active" | "pending" | "depleted")
 - creditRemaining: Number
@@ -96,10 +99,8 @@
 ### Users
 
 - GET /users -> [User]
-
 - GET /users/{id} -> User
 - PATCH /users/{id} User -> OK/FAIL
-
 - DELETE /users/{id} -> OK/FAIL
 
 - GET /users/{id}/messages -> [Message]
@@ -108,7 +109,7 @@
 ### Billing
 
 - GET /pricing -> Pricing
-- PUT /pricing : Pricing -> OK/FAIL
+- PATCH /pricing : Pricing -> OK/FAIL
 
 ## WifiCall
 
