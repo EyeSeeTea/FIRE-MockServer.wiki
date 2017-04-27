@@ -64,7 +64,7 @@
 
 - id: Int
 - user: User
-- state: String ("active" | "pending" | "depleted")
+- state: String ("inactive" | "active" | "depleted")
 - creditRemaining: Number
 - creditTotal: Number
 - code: String
@@ -127,9 +127,9 @@
 
 ### Top Up
 
-- GET /vouchers -> [Voucher]
-- POST /vouchers : Voucher -> OK/FAIL
+- GET /users/{id}/vouchers -> [Voucher]
+- POST /users/{id}/vouchers : Voucher -> OK/FAIL
 
 ## Settings
 
-- PATCH /user/{id} : User[partial] -> OK/FAIL
+- PATCH /users/{id} : User -> OK/FAIL
