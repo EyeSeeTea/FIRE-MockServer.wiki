@@ -7,9 +7,10 @@
 - created: Date
 - updated: Date
 - adminUser: User
-- state: String ("pending" | "finished")
+- state: String ("pending" | "accepted")
 
 ## User
+
 - id: String
 - name: String
 - username: String
@@ -44,16 +45,14 @@
 - from: User
 - to: User
 - text: String
-- sent: Date
+- created: Date
 
 ## Pricing
 
-- local:
-  - mobile: Number
-  - landLines: Number
-- national:
-  - mobile: Number
-  - landLines: Number
+- localMobile: Number
+- localLandLines: Number
+- nationalMobile: Number
+- nationalLandLines: Number
 - international (List): 
   - country: String
   - mobile: Number
@@ -91,8 +90,8 @@
 
 - GET /notifications -> [Notification]
 
-- POST /newUserRequests/{id} -> OK/FAIL
-- DELETE /newUserRequests/{id} -> OK/FAIL
+- POST /newUserRequests/{id}/accept -> OK/FAIL
+- POST /newUserRequests/{id}/reject -> OK/FAIL
 
 ### Users
 
