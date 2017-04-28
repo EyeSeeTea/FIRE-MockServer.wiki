@@ -75,7 +75,7 @@
   - mobile: Number
   - landLines: Number
 
-## CallPrice
+## CallPricing
 
 - gsm: Number
 - voip: Number
@@ -114,15 +114,7 @@
 
 ### Call
 
-- GET /callPrice/{number} -> CallPrice
-
-### Contacts
-
-- ? GET /contacts -> [User]
-
-### History
-
-- ? GET /history -> History
+- GET /callPricing/{number} -> callPricing
 
 ### Top Up
 
