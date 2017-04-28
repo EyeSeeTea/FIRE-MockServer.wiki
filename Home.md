@@ -49,17 +49,6 @@
 - text: String
 - created: Date
 
-## Pricing
-
-- localMobile: Number
-- localLandLines: Number
-- nationalMobile: Number
-- nationalLandLines: Number
-- international (List): 
-  - country: String
-  - mobile: Number
-  - landLines: Number
-
 ## Voucher
 
 - id: Int
@@ -74,6 +63,17 @@
 - created: Date
 - activated: Date
 - depleted: Date
+
+## Pricing
+
+- localMobile: Number
+- localLandLines: Number
+- nationalMobile: Number
+- nationalLandLines: Number
+- international (List): 
+  - country: String
+  - mobile: Number
+  - landLines: Number
 
 ## CallPrice
 
