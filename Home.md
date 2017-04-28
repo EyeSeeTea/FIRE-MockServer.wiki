@@ -73,7 +73,6 @@
 - Vendor: String
 - created: Date
 - activated: Date
-- assigned: Date
 - depleted: Date
 
 ## CallPrice
