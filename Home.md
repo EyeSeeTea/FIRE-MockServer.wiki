@@ -85,7 +85,7 @@
 
 ## Pre-login
 
-- POST /newUserRequests : NewUserRequest -> OK/FAIL
+- POST /newUserRequests : NewUserRequest -> STATUS
 
 ## Admin
 
@@ -93,23 +93,23 @@
 
 - GET /notifications -> [Notification]
 
-- POST /newUserRequests/{id}/accept -> OK/FAIL
-- POST /newUserRequests/{id}/reject -> OK/FAIL
+- POST /newUserRequests/{id}/acceptation -> STATUS
+- POST /newUserRequests/{id}/rejection -> STATUS
 
 ### Users
 
 - GET /users -> [User]
 - GET /users/{id} -> User
-- PATCH /users/{id} User -> OK/FAIL
-- DELETE /users/{id} -> OK/FAIL
+- PATCH /users/{id} User -> STATUS
+- DELETE /users/{id} -> STATUS
 
 - GET /users/{id}/messages -> [Message]
-- POST /users/{id}/messages : Message -> OK/FAIL
+- POST /users/{id}/messages : Message -> STATUS
 
 ### Billing
 
 - GET /pricing -> Pricing
-- PATCH /pricing : Pricing -> OK/FAIL
+- PATCH /pricing : Pricing -> STATUS
 
 ## WifiCall
 
@@ -128,8 +128,8 @@
 ### Top Up
 
 - GET /users/{id}/vouchers -> [Voucher]
-- POST /users/{id}/vouchers : Voucher -> OK/FAIL
+- POST /users/{id}/vouchers : Voucher -> STATUS
 
 ## Settings
 
-- PATCH /users/{id} : User -> OK/FAIL
+- PATCH /users/{id} : User -> STATUS
